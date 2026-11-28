@@ -116,13 +116,13 @@ function renderCatalog(){
   const list = SALON.services.filter(s => filter==="all" || s.who.includes(filter));
   const card = s => `
     <button type="button" class="card" data-id="${s.id}" aria-haspopup="dialog">
-      <div class="ph"><img src="${s.photo}" alt="${esc(s.cap)}" loading="lazy" style="object-position:${s.pos}"></div>
+      <div class="ph"><img src="${s.photo}" alt="${esc(s.cap)}" width="300" height="300" loading="lazy" style="object-position:${s.pos}"></div>
       <h3>${esc(s.name)}</h3>
       <span class="meta">From $${s.price} · ${s.time}</span>
     </button>`;
   const spot = s => `
     <button type="button" class="card spot" data-id="${s.id}" aria-haspopup="dialog">
-      <div class="ph"><img src="${s.photo}" alt="${esc(s.cap)}" style="object-position:${s.pos}"></div>
+      <div class="ph"><img src="${s.photo}" alt="${esc(s.cap)}" width="340" height="425" loading="lazy" style="object-position:${s.pos}"></div>
       <div>
         <span class="kicker">Most booked</span>
         <h3>${esc(s.name)}</h3>
@@ -176,14 +176,19 @@ $("d-book").addEventListener("click", () => {
   if (size) F.size.value = size.textContent; chooseStyle(current.name); });
 
 // ---------- Contact, visit, credits ----------
-$("c-phone").textContent = SALON.phone; $("s-phone").textContent = SALON.phone;
-$("c-email").textContent = SALON.email; $("c-ig").textContent = SALON.instagram;
+$("c-phone").innerHTML = `<a href="tel:${SALON.phone.replace(/\D/g,"")}">${SALON.phone}</a>`;
+$("s-phone").textContent = SALON.phone;
+$("c-email").innerHTML = `<a href="mailto:${SALON.email}">${SALON.email}</a>`;
+$("c-ig").textContent = SALON.instagram;
 const ttUrl = "https://www.tiktok.com/" + SALON.tiktok;
 document.querySelectorAll(".tt-link").forEach(a => a.href = ttUrl);
 $("c-tt").textContent = SALON.tiktok;
 $("f-ig").href = "https://www.instagram.com/" + SALON.instagram.replace("@","") + "/";
 $("v-addr").textContent = SALON.address;
 $("v-map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SALON.address.replace("\n"," "));
+// "Text us" button in Visit section — links to sms: on mobile, falls back to WhatsApp on desktop
+const rawPhone = SALON.phone.replace(/\D/g,"");
+if ($("v-sms")) $("v-sms").href = `sms:+1${rawPhone}`;
 const today = (new Date().getDay() + 6) % 7;
 $("hours").innerHTML = SALON.hours.map((h,i)=>`<tr${i===today?' class="today"':""}><td>${h[0]}${i===today?" (today)":""}</td><td>${h[1]}</td></tr>`).join("");
 $("yr").textContent = new Date().getFullYear();
@@ -258,11 +263,12 @@ f.addEventListener("submit", e => {
   set("e-date", F.day.value !== "" && F.slot.value ? "" : "Pick a day and a start time. We'll confirm or offer the closest opening.");
   if (!ok) return;
   const date = days[+F.day.value].toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
-  $("s-text").textContent = `Hi African Nubian Queens! I'd like to book:
-${F.style.value} (${F.size.value}, ${F.length.value})
-${date} at ${fmtHour(+F.slot.value)}
-Hair: ${F.hair.value}
-Name: ${F.name.value.trim()}, ${F.phone.value.trim()}${F.notes.value.trim() ? "\nNotes: "+F.notes.value.trim() : ""}`;
+  const msgText = `Hi African Nubian Queens! I'd like to book:\n${F.style.value} (${F.size.value}, ${F.length.value})\n${date} at ${fmtHour(+F.slot.value)}\nHair: ${F.hair.value}\nName: ${F.name.value.trim()}, ${F.phone.value.trim()}${F.notes.value.trim() ? "\nNotes: "+F.notes.value.trim() : ""}`;
+
+  $("s-text").textContent = msgText;
+  // Wire "Open in Messages" (sms: URI)
+  const smsLink = $("sms-link");
+  if (smsLink) smsLink.href = "sms:" + rawPhone + "?body=" + encodeURIComponent(msgText);
   $("summary").hidden = false; $("copied").textContent = "";
   $("summary").scrollIntoView({behavior: smooth(), block:"nearest"});
 });
