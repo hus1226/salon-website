@@ -13,7 +13,7 @@ Read `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` first. This file says what to imp
 - Palette and fonts stay as in `DESIGN.md`: cocoa, cream, one gold accent; Fraunces and Instrument Sans.
 - Never invent reviews, customer names, prices, hours, years in business or photos. Use clearly marked placeholders instead.
 - Business details live only in the `SALON` object at the top of `script.js`.
-- Keep it simple. If a change adds clutter, do not make it.
+- Keep it simple. The site is deliberately one short path (see DESIGN.md). Do not re-add galleries, dialogs, arrows or extra sections without asking.
 
 ## Design upgrades, in priority order
 
@@ -27,7 +27,7 @@ Read `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` first. This file says what to imp
 - Define a spacing scale as CSS variables (for example 4, 8, 16, 24, 40, 64, 96px) and use it everywhere instead of one-off values.
 - Define radius and border tokens the same way.
 - Use a fluid type scale (`clamp()`) with a consistent ratio. Keep line length near 60 to 70 characters.
-- Make the featured style and the booking button the two strongest things on the page. Everything else is quieter.
+- Make the booking button and the headline the two strongest things on the page. Everything else is quieter.
 
 ### 3. Booking that actually works
 - Show steps with a visible progress indicator and keep the ticket summary visible on phones (a sticky bottom bar with price and a "Request" button).
@@ -41,7 +41,7 @@ Read `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` first. This file says what to imp
 - Add the salon address with a map link and a "text us" button on phones.
 
 ### 5. Motion and feel (subtle only)
-- Gentle reveal on scroll for sections, a soft image zoom on cards, smooth dialog open and close, and smooth catalog filtering. Use transform and opacity only.
+- Gentle reveal on scroll for sections and a soft reveal of each booking step. Use transform and opacity only.
 - Everything must switch off under `prefers-reduced-motion`.
 - Add pressed, busy and done states to every button and the booking submit.
 
@@ -58,7 +58,7 @@ Read `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` first. This file says what to imp
 - Link to the Google Business Profile and the Instagram and TikTok pages once real handles exist.
 
 ### 8. Accessibility checks to run each time
-- Keyboard: every control reachable, visible focus, dialog traps and returns focus, Escape closes.
+- Keyboard: every control reachable, visible focus, radio rows and chips work with keyboard.
 - Contrast above 4.5:1 for text, 3:1 for large text and controls.
 - Touch targets 44px or larger.
 - Form labels, error messages tied to fields, and screen-reader names on icon buttons.

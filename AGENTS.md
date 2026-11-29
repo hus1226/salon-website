@@ -8,7 +8,7 @@ For what to improve next and how to work, read `ANTIGRAVITY.md`.
 Read `PRODUCT.md` (who and why) and `DESIGN.md` (colors, type, layout, components) before changing anything.
 
 ## Files
-- `index.html`: page structure (header, hero, style catalog, kids, booking, visit, footer, style detail dialog)
+- `index.html`: page structure (header, hero, three-step booking, footer)
 - `styles.css`: all styling. Design tokens are CSS variables at the top of the file
 - `script.js`: all behavior. The `SALON` object at the top holds every business detail (phone, email, social handles, address, hours, services with prices, photos and photo credits)
 - `photos/`: one photo per style, referenced from `SALON.services`
@@ -16,8 +16,7 @@ Read `PRODUCT.md` (who and why) and `DESIGN.md` (colors, type, layout, component
 ## Design rules (keep these)
 - Palette: dark cocoa `#1A110C`, raised `#241812`, cream text `#F6ECDD`, muted `#C2B2A0`, one gold accent `#EBAA3A`. Do not add new accent colors.
 - Type: Fraunces (headlines, italic gold accent word) and Instrument Sans (reading text). Two fonts only.
-- Layout: simple and spacious, clear hierarchy. One featured style ("Most booked", the first service) with a large photo, then smaller equal cards. Thin gold rule above each section label.
-- Every section ends with a small braid arrow link to the next section.
+- Layout: one short path. Hero, then booking revealed step by step, then a small footer. See DESIGN.md.
 - Accessibility: keep visible focus rings, 44px+ touch targets, text contrast above 4.5:1, and respect `prefers-reduced-motion`.
 - Voice: plain, warm, no hype.
 

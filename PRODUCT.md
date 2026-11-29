@@ -20,7 +20,7 @@ Visitors arrive mostly from social media on phones. Booking is by a text message
 
 ## Capabilities and Constraints
 - Static HTML, CSS and JavaScript. No framework, no build step, no accounts, no payments.
-- Style catalog with a photo and braid-pattern view for each style, filtered by Adults and Kids 4 to 12.
+- Booking list of styles with thumbnail, starting price and time, filtered by Adults and Kids 4 to 12.
 - Booking form that builds a text message to copy and send.
 - Services: knotless braids, box braids, Fulani braids, cornrows, twists, goddess braids, kids' braids, wash and prep.
 - Undecided: online booking service, deposits, real prices, real hours, domain name.

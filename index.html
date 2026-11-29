@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>African Nubian Queens Hair Braiding | Raleigh, NC</title>
-<meta name="description" content="Hair braiding studio in Raleigh, NC. Knotless, box braids, cornrows, Fulani and twists for adults and kids, with clear prices before we start.">
-
+<meta name="description" content="Hair braiding studio in Raleigh, NC. Knotless, box braids, cornrows, Fulani and twists for adults and kids.">
 <!-- Favicon (SVG inline) -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231A110C'/><text y='24' x='5' font-size='22' fill='%23EBAA3A'>✶</text></svg>">
 
@@ -56,205 +55,71 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="African Nubian Queens Hair Braiding, home">
-      <svg width="28" height="34" viewBox="0 0 30 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" id="logo"></svg>
-      <span><b>African Nubian Queens</b><small>Hair Braiding · Raleigh, NC</small></span>
-    </a>
-    <nav aria-label="Main">
-      <a href="#styles" class="nav-link">Styles</a>
-      <a href="#kids" class="nav-link hide-sm">Kids</a>
-      <a href="#visit" class="nav-link hide-sm">Visit</a>
-      <a class="icon-link tt-link hide-sm" href="#" target="_blank" rel="noopener" aria-label="TikTok (opens in a new tab)">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.4 4.4 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12V9.6a5.9 5.9 0 0 0-.78-.05 5.85 5.85 0 1 0 5.85 5.85V9.1a7.6 7.6 0 0 0 4.45 1.43V7.33a4.4 4.4 0 0 1-3.4-1.53z"/></svg>
-      </a>
-      <a class="btn" href="#book">Book</a>
-    </nav>
-  </div>
+<header class="top">
+  <a class="brand" href="#top">African Nubian Queens</a>
+  <a class="btn small" href="#book">Book</a>
 </header>
-
 <main id="top">
-  <section class="hero" aria-labelledby="h-hero">
-    <svg class="weave" id="weave" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <p class="label">Hair braiding studio · Raleigh, NC</p>
-          <h1 id="h-hero">Braids for <em>every age.</em></h1>
-          <p class="lede">Knotless, box braids, cornrows, Fulani and twists for adults and kids, with a clear price before we start.</p>
-          <div class="actions">
-            <a class="btn" href="#styles">Explore styles</a>
-            <a class="btn ghost" href="#book">Book a chair</a>
-          </div>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Braids for <em>every age.</em></h1>
+      <p>Neat, long-lasting braids in Raleigh, NC. Gentle with kids. Prices shown before you book.</p>
+      <a class="btn" href="#book">Book now</a>
+    </div>
+    <img class="hero-img" src="photos/knotless.jpg" alt="Knotless braids with flat roots" width="800" height="1000">
+  </section>
+
+  <section class="book" id="book" aria-labelledby="book-h">
+    <h2 id="book-h">Book your braids</h2>
+    <form id="bookform" novalidate>
+      <fieldset class="step">
+        <legend>1. Choose a style</legend>
+        <div class="chips" role="radiogroup" aria-label="Who is it for">
+          <button type="button" class="chip" data-who="adults" aria-pressed="true">Adults</button>
+          <button type="button" class="chip" data-who="kids" aria-pressed="false">Kids 4–12</button>
         </div>
-        <figure class="arch"><img src="photos/cornrows.jpg" alt="Neat cornrows with beads at the ends" width="340" height="425" style="object-position:50% 40%"></figure>
-      </div>
-      <a class="next" href="#styles"><b>Our styles</b><span class="ring"><svg viewBox="0 0 22 64" aria-hidden="true" class="braid-arrow"></svg></span></a>
-    </div>
-  </section>
+        <div id="styles" class="styles"></div>
+      </fieldset>
 
-  <section class="band alt" id="styles" aria-labelledby="h-styles">
-    <div class="wrap">
-      <div class="sechead">
-        <p class="label">Style catalog</p>
-        <h2 id="h-styles">Every style we braid</h2>
-        <p class="lede">Tap a style for a larger photo, its parting pattern, the time it takes and the price.</p>
-      </div>
-      <div class="filters" role="toolbar" aria-label="Filter styles">
-        <button type="button" data-f="all" aria-pressed="true">All</button>
-        <button type="button" data-f="adults" aria-pressed="false">Adults</button>
-        <button type="button" data-f="kids" aria-pressed="false">Kids 4–12</button>
-      </div>
-      <div class="catalog" id="catalog"></div>
-      <p class="cat-note">Photos show each style in general, not the salon's own work. Prices are starting prices.</p>
-      <a class="next" href="#kids"><b>Braids for kids</b><span class="ring"><svg viewBox="0 0 22 64" aria-hidden="true" class="braid-arrow"></svg></span></a>
-    </div>
-  </section>
+      <fieldset class="step" id="when" hidden>
+        <legend>2. Pick a day and time</legend>
+        <div id="days" class="days"></div>
+        <div id="slots" class="slots"></div>
+        <p id="slot-hint" class="hint" aria-live="polite"></p>
+      </fieldset>
 
-  <section class="band" id="kids" aria-labelledby="h-kids">
-    <div class="wrap">
-      <div class="kids">
-        <figure><img src="photos/kids.jpg" alt="Child with cornrows finished with colorful beads" width="340" height="425" loading="lazy" style="object-position:50% 35%"></figure>
-        <div>
-          <p class="label">For parents</p>
-          <h2 id="h-kids">Gentle braids for <em>little ones</em></h2>
-          <p class="lede">We braid kids from age 4 to 12 with lighter braids and shorter sits. A parent is always welcome in the next chair.</p>
-          <div class="actions">
-            <a class="btn" href="#styles" data-filter="kids">See kids' styles</a>
-            <a class="btn ghost" href="#book" data-book="Kids' braids">Book for a child</a>
-          </div>
-        </div>
-      </div>
-      <a class="next" href="#book"><b>Book your chair</b><span class="ring"><svg viewBox="0 0 22 64" aria-hidden="true" class="braid-arrow"></svg></span></a>
-    </div>
-  </section>
+      <fieldset class="step" id="details" hidden>
+        <legend>3. Your details</legend>
+        <label class="field">Name<input name="name" autocomplete="name"><span class="err" id="e-name"></span></label>
+        <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="err" id="e-phone"></span></label>
+        <label class="field">Anything we should know? (optional)<textarea name="notes" rows="2" placeholder="Length, size, color"></textarea></label>
+        <p class="summary-line" id="line" aria-live="polite"></p>
+        <button class="btn wide" type="submit">Request this time</button>
+        <p class="hint">Nothing is sent yet. Next you'll get a text to send to us.</p>
+      </fieldset>
+    </form>
 
-  <section class="band alt" id="book" aria-labelledby="h-book">
-    <div class="wrap">
-      <div class="sechead">
-        <p class="label">Book a chair</p>
-        <h2 id="h-book">Request your appointment</h2>
-        <p class="lede">Pick a style, a day and a start time. We'll build a text message for you — tap it to open your messages app, or copy and paste it. We confirm within the day.</p>
+    <div id="done" class="done" hidden>
+      <h3>One last tap</h3>
+      <p>Send this text and we'll confirm your time.</p>
+      <pre id="s-text"></pre>
+      <div class="row">
+        <a class="btn" id="sms" href="#">Open text message</a>
+        <button class="btn ghost" id="copy" type="button">Copy</button>
       </div>
-      <form id="bookform" class="booker" novalidate>
-        <div class="booker-steps">
-          <fieldset>
-            <legend><span class="num">1</span>Your style</legend>
-            <div class="grid2">
-              <div class="field full"><label for="f-style">Style</label><select id="f-style" name="style"></select></div>
-              <div class="field"><label for="f-size">Braid size</label><select id="f-size" name="size"><option>Small</option><option selected>Medium</option><option>Large</option><option>Not sure</option></select></div>
-              <div class="field"><label for="f-length">Length</label><select id="f-length" name="length"><option>Shoulder</option><option>Mid-back</option><option selected>Waist</option><option>Butt length</option></select></div>
-              <div class="field full"><label for="f-hair">Braiding hair</label><select id="f-hair" name="hair"><option>I'll bring my own</option><option>Please include hair</option></select></div>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend><span class="num">2</span>Day</legend>
-            <div class="days" id="days" role="radiogroup" aria-label="Day"></div>
-            <span class="err" id="e-date"></span>
-          </fieldset>
-          <fieldset>
-            <legend><span class="num">3</span>Start time</legend>
-            <div class="slots" id="slots" role="radiogroup" aria-label="Start time"></div>
-            <p class="hint" id="slot-hint"></p>
-          </fieldset>
-        </div>
-        <aside class="ticket" aria-label="Your appointment">
-          <h3>Your appointment</h3>
-          <dl class="recap">
-            <div><dt>Style</dt><dd id="r-style"></dd></div>
-            <div><dt>Size &amp; length</dt><dd id="r-size"></dd></div>
-            <div><dt>Day</dt><dd id="r-day">Pick a day</dd></div>
-            <div><dt>Start</dt><dd id="r-time">Pick a time</dd></div>
-            <div><dt>Takes about</dt><dd id="r-dur"></dd></div>
-            <div class="total"><dt>Starts from</dt><dd id="r-price"></dd></div>
-          </dl>
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" value="Amina Diallo"><span class="err" id="e-name"></span></div>
-          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(919) 000-0000"><span class="err" id="e-phone"></span></div>
-          <div class="field"><label for="f-notes">Anything we should know?</label><textarea id="f-notes" name="notes" placeholder="Color, parting style, sensitive scalp, a photo you'll send..."></textarea></div>
-          <button class="btn" type="submit">Create my request</button>
-          <div class="summary" id="summary" hidden>
-            <p><strong>Your request is ready.</strong> Tap the button below to open your messages app — or copy the text and paste it into a text to <span id="s-phone"></span>. <em>It has not been sent yet.</em></p>
-            <pre id="s-text"></pre>
-            <div class="summary-actions">
-              <a class="btn" id="sms-link" href="#">Open in Messages</a>
-              <button class="btn ghost" type="button" id="copy">Copy text</button>
-              <span id="copied" class="label" aria-live="polite"></span>
-            </div>
-            <p class="hint">Not confirmed until we reply. We'll text you back within the day to confirm or offer the closest opening.</p>
-          </div>
-        </aside>
-      </form>
-      <a class="next" href="#visit"><b>Hours &amp; location</b><span class="ring"><svg viewBox="0 0 22 64" aria-hidden="true" class="braid-arrow"></svg></span></a>
-    </div>
-  </section>
-
-  <section class="band" id="visit" aria-labelledby="h-visit">
-    <div class="wrap">
-      <div class="sechead">
-        <p class="label">Visit</p>
-        <h2 id="h-visit">Find the studio</h2>
-      </div>
-      <div class="visit">
-        <div><h3>Address</h3><p id="v-addr" style="white-space:pre-line"></p><p style="margin-top:.75rem"><a id="v-map" class="map-link" href="#" target="_blank" rel="noopener">Open in Google Maps ↗</a></p><p style="margin-top:.5rem"><a id="v-sms" class="btn" style="display:inline-flex;margin-top:.5rem" href="#">Text us</a></p></div>
-        <div><h3>Hours</h3><table class="hours" id="hours"></table></div>
-        <div><h3>Contact</h3>
-          <ul class="contact-list">
-            <li>Text or call <b id="c-phone"></b></li>
-            <li><b id="c-email"></b></li>
-            <li>Instagram <b id="c-ig"></b></li>
-            <li>TikTok <b><a class="tt-link" id="c-tt" href="#" target="_blank" rel="noopener"></a></b></li>
-          </ul></div>
-      </div>
-      <p class="fine">A deposit holds your chair and goes toward your service. Please give 24 hours' notice to reschedule. Arriving more than 20 minutes late may mean a new time.</p>
-      <a class="next" href="#top"><b>Back to top</b><span class="ring"><svg viewBox="0 0 22 64" aria-hidden="true" class="braid-arrow" style="transform:rotate(180deg);animation:none"></svg></span></a>
+      <p class="hint" id="copied" aria-live="polite"></p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="row">
-      <span>© <span id="yr"></span> African Nubian Queens Hair Braiding · Raleigh, NC</span>
-      <span class="social">
-        <a class="tt-link" href="#" target="_blank" rel="noopener">TikTok</a>
-        <a id="f-ig" href="#" target="_blank" rel="noopener">Instagram</a>
-      </span>
-    </div>
-    <details class="credits">
-      <summary>Photo credits</summary>
-      <ul id="credits"></ul>
-    </details>
-  </div>
+<footer class="foot">
+  <p class="today" id="today"></p>
+  <p id="addr"></p>
+  <p class="links"><a id="tel" href="#"></a> · <a id="tt" href="#" target="_blank" rel="noopener">TikTok</a> · <a id="ig" href="#" target="_blank" rel="noopener">Instagram</a></p>
+  <details><summary>All hours</summary><ul id="hours"></ul></details>
+  <details><summary>Photo credits</summary><ul id="credits"></ul></details>
+  <p class="fine">© <span id="year"></span> African Nubian Queens Hair Braiding</p>
 </footer>
-
-<dialog id="dlg" aria-labelledby="d-name">
-  <div class="dlg">
-    <div class="media">
-      <figure class="stage">
-        <img id="d-img" alt="">
-        <div class="art-big" id="d-artwrap" hidden><svg id="d-art" viewBox="0 0 400 200" aria-hidden="true"></svg></div>
-        <figcaption><span class="pill" id="d-cap"></span><span class="credit" id="d-credit"></span></figcaption>
-      </figure>
-      <div class="thumbs" role="group" aria-label="Choose view">
-        <button type="button" data-view="photo" aria-pressed="true"><span class="t"><img id="d-th-img" alt=""></span>Photo</button>
-        <button type="button" data-view="pattern" aria-pressed="false"><span class="t"><svg id="d-th-art" viewBox="100 0 200 200" aria-hidden="true"></svg></span>Pattern</button>
-      </div>
-      <p class="pattern-note" id="d-pattern"></p>
-    </div>
-    <div class="info">
-      <div class="top"><div><p class="label" id="d-for"></p><h3 id="d-name" style="margin-top:.5rem"></h3></div>
-        <button class="close" type="button" id="d-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <p id="d-desc" style="color:var(--muted)"></p>
-      <div class="facts"><div><span>From</span><b id="d-price"></b></div><div><span>Time</span><b id="d-time"></b></div><div><span>Lasts</span><b id="d-lasts"></b></div></div>
-      <div><p class="label" style="margin-bottom:.6rem">Braid size</p><div class="sizes" id="d-sizes" role="group" aria-label="Braid size">
-        <button type="button" aria-pressed="false">Small</button><button type="button" aria-pressed="true">Medium</button><button type="button" aria-pressed="false">Large</button></div></div>
-      <ul id="d-tags"></ul>
-      <div class="actions"><button class="btn" type="button" id="d-book">Book this style</button><button class="btn ghost" type="button" id="d-back">Back to all styles</button></div>
-    </div>
-  </div>
-</dialog>
-
 <script src="script.js"></script>
 </body>
 </html>
